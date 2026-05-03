@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรแกรมเช็คช่วงอายุ</title>
+    <style>
+        /* 2. การตกแต่งให้เข้ากับมือถือ */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            padding: 20px; 
+            margin: 0;
+            background-color: #eef2f5; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* ให้กล่องอยู่กลางจอพอดี */
+        }
+
+        .card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            width: 100%;
+            max-width: 350px; /* ขนาดกำลังดีสำหรับมือถือ */
+            box-sizing: border-box;
+        }
+
+        h2 { color: #333; margin-bottom: 20px; }
+
+        input { 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 15px;
+            border-radius: 10px; 
+            border: 2px solid #ddd; 
+            font-size: 18px; /* ขนาดตัวอักษรใหญ่ขึ้นเพื่อให้กดง่าย */
+            box-sizing: border-box; /* ป้องกันกล่องบานออกนอกการ์ด */
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus { border-color: #28a745; }
+
+        button { 
+            width: 100%;
+            padding: 15px; 
+            background: #28a745; 
+            color: white; 
+            border: none; 
+            border-radius: 10px; 
+            font-size: 18px; 
+            font-weight: bold;
+            cursor: pointer; 
+            transition: background 0.3s;
+        }
+
+        button:active { background: #218838; transform: scale(0.98); }
+
+        #result { 
+            margin-top: 25px; 
+            padding: 15px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            font-weight: bold; 
+            font-size: 1.2em; 
+            color: #333; 
+            min-height: 25px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>ระบุอายุของคุณ</h2>
+    <input type="number" id="ageInput" placeholder="กรอกตัวเลขที่นี่" inputmode="numeric">
+    <button onclick="checkAge()">ตกลง</button>
+    <div id="result">--- ผลลัพธ์ ---</div>
+</div>
+
+<script>
+    function checkAge() {
+        const age = document.getElementById('ageInput').value;
+        const resultDiv = document.getElementById('result');
+
+        if (age === "") {
+            resultDiv.innerHTML = "❌ กรุณากรอกตัวเลขครับ";
+            resultDiv.style.color = "red";
+            return;
+        }
+
+        const ageNum = parseInt(age);
+        resultDiv.style.color = "#333"; // รีเซ็ตสีตัวอักษร
+
+        if (ageNum <= 0) {
+            resultDiv.innerHTML = "ไม่มีอายุน้อยกว่า 0 หรือ 0";
+        } else if (ageNum < 13) {
+            resultDiv.innerHTML = "อายุ " + ageNum + " คุณเป็นเด็ก ";
+        } else if (ageNum >= 13 && ageNum < 18) {
+            resultDiv.innerHTML = "อายุ " + ageNum + " คุณเป็นวัยรุ่น ";
+        } else {
+            resultDiv.innerHTML = "อายุ " + ageNum + " คุณเป็นผู้ใหญ่ ";
+        }
+    }
+</script>
+
+</body>
+</html>
